@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BETKING Cricket</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial}
+header{text-align:center;padding:25px;background:#1c1a15;border-bottom:1px solid #b68b35}
+h1{color:#e5bd61;margin:0;font-size:32px}
+h1 span{color:white}
+header p{color:#b9a16c;font-size:11px;letter-spacing:3px}
+#balance{color:#e5bd61;font-weight:bold}
+nav{display:flex;justify-content:center;gap:8px;padding:15px}
+button{padding:12px;border:1px solid #a9853c;border-radius:8px;background:#242018;color:#f2d58e}
+main{padding:20px;max-width:700px;margin:auto}
+h2{color:#e5bd61}
+.match{background:#202020;border:1px solid #49402d;border-radius:12px;padding:18px;margin:14px 0}
+.teams{display:flex;justify-content:space-around;font-size:19px;font-weight:bold;padding:20px 0}
+footer{text-align:center;color:#a99b7b;padding:30px;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+<h1>♛ BET<span>KING</span></h1>
+<p>PRIVATE CRICKET CLUB</p>
+<div id="balance">10,000 VIRTUAL POINTS</div>
+</header>
+<nav>
+<button onclick="show('matches')">Matches</button>
+<button onclick="show('predictions')">My Predictions</button>
+<button onclick="show('leaderboard')">Leaderboard</button>
+</nav>
+<main>
+<section id="matches">
+<h2>🏏 Cricket Arena</h2>
+<div class="match">
+<p>INTERNATIONAL T20 · DEMO</p>
+<div class="teams"><span>🇮🇳 India</span> VS <span>🇦🇺 Australia</span></div>
+<button onclick="pick('India','Australia')">Predict winner</button>
+</div>
+<div class="match">
+<p>ODI · DEMO</p>
+<div class="teams"><span>🇵🇰 Pakistan</span> VS <span>🇳🇿 New Zealand</span></div>
+<button onclick="pick('Pakistan','New Zealand')">Predict winner</button>
+</div>
+</section>
+<section id="predictions" hidden>
+<h2>My Predictions</h2>
+<div id="myPicks">No predictions yet.</div>
+</section>
+<section id="leaderboard" hidden>
+<h2>Leaderboard</h2>
+<p>1. You — 10,000 PTS</p>
+<p>2. Demo Player — 9,850 PTS</p>
+</section>
+</main>
+<footer>BETKING · VIRTUAL POINTS ONLY · NO CASH VALUE</footer>
+<script>
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.hidden=true);
+document.getElementById(id).hidden=false;
+}
+function pick(a,b){
+let team=prompt('Choose winner: '+a+' or '+b);
+if(team && (team.toLowerCase()===a.toLowerCase()||team.toLowerCase()===b.toLowerCase())){
+document.getElementById('myPicks').innerHTML='Your pick: '+team;
+alert('Prediction saved!');
+}else if(team){alert('Please enter a valid team name.');}
+}
+</script>
+</body>
+</html>

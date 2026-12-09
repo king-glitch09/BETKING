@@ -1,75 +1,27 @@
 
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BETKING Cricket</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BETKING Cricket Arena</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101010;color:white;font-family:Arial}
-header{text-align:center;padding:25px;background:#1c1a15;border-bottom:1px solid #b68b35}
-h1{color:#e5bd61;margin:0;font-size:32px}
-h1 span{color:white}
-header p{color:#b9a16c;font-size:11px;letter-spacing:3px}
-#balance{color:#e5bd61;font-weight:bold}
-nav{display:flex;justify-content:center;gap:8px;padding:15px}
-button{padding:12px;border:1px solid #a9853c;border-radius:8px;background:#242018;color:#f2d58e}
-main{padding:20px;max-width:700px;margin:auto}
-h2{color:#e5bd61}
-.match{background:#202020;border:1px solid #49402d;border-radius:12px;padding:18px;margin:14px 0}
-.teams{display:flex;justify-content:space-around;font-size:19px;font-weight:bold;padding:20px 0}
-footer{text-align:center;color:#a99b7b;padding:30px;font-size:11px}
-</style>
-</head>
-<body>
-<header>
-<h1>♛ BET<span>KING</span></h1>
-<p>PRIVATE CRICKET CLUB</p>
-<div id="balance">10,000 VIRTUAL POINTS</div>
-</header>
-<nav>
-<button onclick="show('matches')">Matches</button>
-<button onclick="show('predictions')">My Predictions</button>
-<button onclick="show('leaderboard')">Leaderboard</button>
-</nav>
-<main>
-<section id="matches">
-<h2>🏏 Cricket Arena</h2>
-<div class="match">
-<p>INTERNATIONAL T20 · DEMO</p>
-<div class="teams"><span>🇮🇳 India</span> VS <span>🇦🇺 Australia</span></div>
-<button onclick="pick('India','Australia')">Predict winner</button>
-</div>
-<div class="match">
-<p>ODI · DEMO</p>
-<div class="teams"><span>🇵🇰 Pakistan</span> VS <span>🇳🇿 New Zealand</span></div>
-<button onclick="pick('Pakistan','New Zealand')">Predict winner</button>
-</div>
-</section>
-<section id="predictions" hidden>
-<h2>My Predictions</h2>
-<div id="myPicks">No predictions yet.</div>
-</section>
-<section id="leaderboard" hidden>
-<h2>Leaderboard</h2>
-<p>1. You — 10,000 PTS</p>
-<p>2. Demo Player — 9,850 PTS</p>
-</section>
-</main>
-<footer>BETKING · VIRTUAL POINTS ONLY · NO CASH VALUE</footer>
+:root{--bg:#090d12;--panel:#121a23;--gold:#e5bd61;--muted:#9aa8b7;--line:#293747}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#172535,#090d12 48%);color:#f5f7fa;font-family:Arial,sans-serif}header{padding:24px 16px 18px;text-align:center;border-bottom:1px solid var(--line);background:#0b1119}.brand{font-size:30px;font-weight:900;letter-spacing:1px;color:var(--gold)}.brand span{color:#fff}header p{margin:7px 0 0;color:var(--muted);font-size:13px}.wrap{max-width:850px;margin:auto;padding:16px}.profile{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:14px;margin-bottom:16px}.profile input{min-width:0;flex:1;background:#0b121a;color:white;border:1px solid var(--line);padding:12px;border-radius:9px;font-size:15px}button{border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer}.primary{background:var(--gold);color:#111}.tabs{display:flex;gap:8px;overflow:auto;margin:15px 0}.tab{background:#172330;color:#c8d2dc;border:1px solid var(--line);white-space:nowrap}.tab.active{background:var(--gold);color:#111;border-color:var(--gold)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}.stat strong{display:block;font-size:22px;color:var(--gold)}.stat small{color:var(--muted)}h2{font-size:19px;margin:20px 0 11px}.match{background:linear-gradient(145deg,#172431,#101720);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px}.matchtop{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin-bottom:14px}.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}.team{background:#0d151e;border:1px solid #314253;color:white;padding:15px 8px;border-radius:12px;font-size:16px}.team.selected{border:2px solid var(--gold);background:#2a2518;color:var(--gold)}.team b{display:block;font-size:26px;margin-bottom:6px}.predictrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px}.note{color:var(--muted);font-size:12px;line-height:1.5}.board{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}.boardrow{display:grid;grid-template-columns:42px 1fr 75px;gap:8px;padding:13px;border-bottom:1px solid var(--line);align-items:center}.rank,.points{color:var(--gold);font-weight:800}.points{text-align:right}.empty{padding:20px;color:var(--muted);text-align:center}.hidden{display:none}.footer{text-align:center;color:#758394;font-size:11px;padding:22px 10px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e5bd61;color:#111;padding:12px 16px;border-radius:10px;font-weight:700;display:none;max-width:90%;z-index:5}@media(max-width:480px){.brand{font-size:26px}.wrap{padding:12px}.profile{flex-wrap:wrap}.profile input{flex-basis:100%}.stats{gap:6px}.stat{padding:10px 5px}.stat strong{font-size:19px}.predictrow{align-items:flex-start;flex-direction:column}.predictrow button{width:100%}}
+</style></head><body>
+<header><div class="brand">BET<span>KING</span></div><p>🏏 CRICKET ARENA · PREDICT · PLAY · CLIMB THE LEADERBOARD</p></header>
+<main class="wrap"><section class="profile"><input id="playerName" maxlength="22" placeholder="Enter your player name"><button class="primary" onclick="saveName()">Save name</button></section>
+<section class="stats"><div class="stat"><strong id="myPoints">0</strong><small>My points</small></div><div class="stat"><strong id="myPicks">0</strong><small>Predictions</small></div><div class="stat"><strong id="myRank">—</strong><small>My rank</small></div></section>
+<nav class="tabs"><button class="tab active" onclick="showTab('matches',this)">Matches</button><button class="tab" onclick="showTab('leaderboard',this)">Leaderboard</button><button class="tab" onclick="showTab('rules',this)">How to play</button></nav>
+<section id="matches"><h2>🔥 Make your prediction</h2><p class="note">Choose the team you think will win. You can submit one pick per match. These are demo fixtures, not live schedules.</p><div id="matchList"></div></section>
+<section id="leaderboard" class="hidden"><h2>🏆 Top players</h2><div id="board" class="board"></div><p class="note">This leaderboard is saved on this device/browser. A shared leaderboard for everyone needs a database and backend.</p></section>
+<section id="rules" class="hidden"><h2>📘 How to play</h2><div class="match"><p><b>1.</b> Enter your player name and save it.</p><p><b>2.</b> Select the team you think will win.</p><p><b>3.</b> Submit one prediction per match.</p><p><b>4.</b> Points can be awarded once match results are connected. This starter version saves picks but does not verify scores automatically.</p><p class="note">Free prediction-game prototype only. No deposits, wagers, or withdrawals.</p></div></section>
+<div class="footer">BETKING Cricket Arena · Free prediction game prototype</div></main><div id="toast" class="toast"></div>
 <script>
-function show(id){
-document.querySelectorAll('main section').forEach(s=>s.hidden=true);
-document.getElementById(id).hidden=false;
-}
-function pick(a,b){
-let team=prompt('Choose winner: '+a+' or '+b);
-if(team && (team.toLowerCase()===a.toLowerCase()||team.toLowerCase()===b.toLowerCase())){
-document.getElementById('myPicks').innerHTML='Your pick: '+team;
-alert('Prediction saved!');
-}else if(team){alert('Please enter a valid team name.');}
-}
-</script>
-</body>
-</html>
+const fixtures=[{id:"m1",league:"DEMO MATCH 01",date:"Upcoming · Demo fixture",a:"IND",b:"AUS",an:"India",bn:"Australia"},{id:"m2",league:"DEMO MATCH 02",date:"Upcoming · Demo fixture",a:"ENG",b:"PAK",an:"England",bn:"Pakistan"},{id:"m3",league:"DEMO MATCH 03",date:"Upcoming · Demo fixture",a:"SA",b:"NZ",an:"South Africa",bn:"New Zealand"}];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};let picks=get("bk_picks",{}),users=get("bk_users",[]),name=localStorage.getItem("bk_name")||"";document.getElementById("playerName").value=name;
+function toast(t){let x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",2200)}
+function saveName(){let n=document.getElementById("playerName").value.trim();if(!n){toast("Please enter your player name");return}name=n;localStorage.setItem("bk_name",name);update();toast("Player name saved!")}
+function renderMatches(){document.getElementById("matchList").innerHTML=fixtures.map(m=>{let p=picks[m.id],s=pending[m.id];return `<article class="match"><div class="matchtop"><span>${m.league}</span><span>${m.date}</span></div><div class="teams"><button class="team ${(s||p)===m.a?'selected':''}" onclick="choose('${m.id}','${m.a}')"><b>🏏</b>${m.an}</button><button class="team ${(s||p)===m.b?'selected':''}" onclick="choose('${m.id}','${m.b}')"><b>🏏</b>${m.bn}</button></div><div class="predictrow"><span class="note">${p?'Your saved pick: '+(p===m.a?m.an:m.bn):'Select your predicted winner'}</span><button class="primary" onclick="submitPick('${m.id}')">Save prediction</button></div></article>`}).join("")}
+let pending={};function choose(id,t){if(picks[id]){toast("Prediction already saved");return}pending[id]=t;renderMatches()}
+function submitPick(id){if(!name){toast("First enter and save your player name");return}if(!pending[id]){toast("Select a team first");return}if(picks[id]){toast("Prediction already saved for this match");return}picks[id]=pending[id];localStorage.setItem("bk_picks",JSON.stringify(picks));let u=users.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!u){u={name,points:0,picks:0};users.push(u)}u.picks=Object.keys(picks).length;localStorage.setItem("bk_users",JSON.stringify(users));renderMatches();update();toast("Prediction saved!")}
+function update(){let my=users.find(x=>x.name.toLowerCase()===name.toLowerCase());document.getElementById("myPoints").textContent=my?.points||0;document.getElementById("myPicks").textContent=Object.keys(picks).length;let sorted=[...users].sort((a,b)=>b.points-a.points),r=sorted.findIndex(x=>x.name.toLowerCase()===name.toLowerCase());document.getElementById("myRank").textContent=r<0?"—":"#"+(r+1);document.getElementById("board").innerHTML=sorted.length?sorted.map((u,i)=>`<div class="boardrow"><span class="rank">#${i+1}</span><b>${escapeHtml(u.name)}</b><span class="points">${u.points} pts</span></div>`).join(""):'<div class="empty">No players yet. Save your name and make a prediction!</div>'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showTab(id,el){["matches","leaderboard","rules"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));el.classList.add("active");update()}
+renderMatches();update();
+</script></body></html>
